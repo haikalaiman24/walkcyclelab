@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 1: Rigging &amp; Mesh Prep | WalkCycleLab</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-module="rigging">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="../index.html" class="brand">WalkCycle<span>Lab</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Toggle navigation menu">☰</button>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="rigging.html" class="active">1. Rigging</a></li>
+          <li><a href="timing.html">2. Timing &amp; Poses</a></li>
+          <li><a href="polish-export.html">3. Polish &amp; Quiz</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="progress-strip">
+    <div class="container progress-inner">
+      <span id="progress-label">Loading progress...</span>
+      <div class="progress-bar-wrap">
+        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+      </div>
+      <div class="module-pills">
+        <span class="pill" data-module-pill="rigging" data-label="Rigging">Rigging</span>
+        <span class="pill" data-module-pill="timing" data-label="Timing">Timing</span>
+        <span class="pill" data-module-pill="polish" data-label="Polish &amp; Quiz">Polish &amp; Quiz</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content" class="section">
+    <div class="container">
+      <span class="badge">Module 1 of 3</span>
+      <h1>Character Preparation &amp; Rig Anatomy</h1>
+      <p>Clean transforms, accurate bone parenting, and balanced vertex weight painting prevent distortion before you animate a single frame.</p>
+
+      <div class="grid-2" style="margin-top: 1.75rem;">
+        <div class="hotspot-stage">
+          <svg viewBox="0 0 300 360" width="100%" role="img" aria-label="Interactive character rig diagram with five control nodes">
+            <circle cx="150" cy="52" r="28" fill="#121f38" stroke="#22d3ee" stroke-width="3"/>
+            <line x1="150" y1="80" x2="150" y2="190" stroke="#22d3ee" stroke-width="10" stroke-linecap="round"/>
+            <line x1="150" y1="105" x2="80" y2="185" stroke="#22d3ee" stroke-width="8" stroke-linecap="round"/>
+            <line x1="150" y1="105" x2="220" y2="185" stroke="#22d3ee" stroke-width="8" stroke-linecap="round"/>
+            <line x1="150" y1="190" x2="115" y2="320" stroke="#22d3ee" stroke-width="10" stroke-linecap="round"/>
+            <line x1="150" y1="190" x2="185" y2="320" stroke="#22d3ee" stroke-width="10" stroke-linecap="round"/>
+          </svg>
+
+          <button class="hotspot-dot active" type="button" aria-pressed="true" style="top:15%; left:50%;"
+            aria-label="Inspect Head Control"
+            data-title="1. Head &amp; Neck Control"
+            data-desc="Stabilizes eye-line and dampens secondary bounce from the chest."
+            data-tip="Tip: Keep head rotation subtle so expressions stay readable."
+            data-mistake="Common mistake: Copying pelvis bob directly onto the head, causing bobble-head motion.">1</button>
+
+          <button class="hotspot-dot" type="button" aria-pressed="false" style="top:38%; left:50%;"
+            aria-label="Inspect Spine Control"
+            data-title="2. Spine &amp; Chest"
+            data-desc="Creates counter-rotation against hip twist for organic torso flow."
+            data-tip="Tip: Offset chest rotation slightly behind pelvis rotation."
+            data-mistake="Common mistake: Locking the torso rigid, making walks look robotic.">2</button>
+
+          <button class="hotspot-dot" type="button" aria-pressed="false" style="top:53%; left:50%;"
+            aria-label="Inspect Pelvis Control"
+            data-title="3. Pelvis / Hip Control (Center of Gravity)"
+            data-desc="Primary root of body weight; drives vertical arcs and lateral balance."
+            data-tip="Tip: Shift hips gently over the supporting leg at passing poses."
+            data-mistake="Common mistake: Animating legs in isolation without hip height cues.">3</button>
+
+          <button class="hotspot-dot" type="button" aria-pressed="false" style="top:45%; left:74%;"
+            aria-label="Inspect Arm Control"
+            data-title="4. Arm &amp; IK/FK Switch"
+            data-desc="Swings opposite to the legs; FK suits arcs while IK suits planted contacts."
+            data-tip="Tip: Add a 2–4 frame overlap delay at wrists and fingers."
+            data-mistake="Common mistake: Switching IK/FK mid-stride without snapping bone transforms.">4</button>
+
+          <button class="hotspot-dot" type="button" aria-pressed="false" style="top:86%; left:62%;"
+            aria-label="Inspect Foot Control"
+            data-title="5. Foot IK Roll Control"
+            data-desc="Controls heel, ball, and toe pivots so grounded feet remain locked."
+            data-tip="Tip: Keep the planted IK foot locked in world space (no translation along the travel axis) between contact and toe-off."
+            data-mistake="Common mistake: Letting the planted foot drift along the travel axis between keys, causing foot sliding.">5</button>
+        </div>
+
+        <aside class="card" aria-live="polite">
+          <span class="badge">Rig Inspector</span>
+          <h2 id="hotspot-title">1. Head &amp; Neck Control</h2>
+          <p id="hotspot-desc">Stabilizes eye-line and dampens secondary bounce from the chest.</p>
+          <p id="hotspot-tip" style="color: var(--accent); font-weight: 600;">Tip: Keep head rotation subtle so expressions stay readable.</p>
+          <div id="hotspot-mistake" class="callout warn">Common mistake: Copying pelvis bob directly onto the head, causing bobble-head motion.</div>
+        </aside>
+      </div>
+
+
+      <section class="reference-card" aria-labelledby="ref-rig-hierarchy">
+        <h3 id="ref-rig-hierarchy">Rig Hierarchy Reference</h3>
+        <figure>
+          <img src="../assets/images/rig-hierarchy.jpg" alt="Blender rig hierarchy showing pelvis, spine and IK foot controls" loading="lazy">
+          <figcaption>Blender rig hierarchy showing pelvis, spine and IK foot controls.</figcaption>
+        </figure>
+      </section>
+
+      <div class="grid-2" style="margin-top: 2rem;">
+        <article class="card">
+          <h2>Weight Painting &amp; Deformation Checklist</h2>
+          <ul style="margin:0; padding-left:1.2rem; color:var(--muted);">
+            <li>Apply <strong>Scale</strong> (<code>Ctrl + A</code>) on both mesh and armature before binding.</li>
+            <li>Normalize vertex weights so shoulder and knee bends keep volume.</li>
+            <li>Test extreme poses (deep squat, overhead reach) before blocking cycles.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h2>Module 1 Summary</h2>
+          <p>A reliable rig separates root weight (pelvis), limb IK/FK toggles, and clean deformation weights so timing edits never break anatomy.</p>
+          <a href="timing.html" class="btn btn-primary">Continue to Module 2: Timing →</a>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Module 1: Rigging • WalkCycleLab</p>
+    </div>
+  </footer>
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">↑</button>
+  <script src="../js/main.js"></script>
+</body>
+</html>

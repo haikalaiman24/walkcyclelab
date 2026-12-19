@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 3: Graph Editor, Polish &amp; Quiz | WalkCycleLab</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-module="polish">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="../index.html" class="brand">WalkCycle<span>Lab</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Toggle navigation menu">☰</button>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="rigging.html">1. Rigging</a></li>
+          <li><a href="timing.html">2. Timing &amp; Poses</a></li>
+          <li><a href="polish-export.html" class="active">3. Polish &amp; Quiz</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="progress-strip">
+    <div class="container progress-inner">
+      <span id="progress-label">Loading progress...</span>
+      <div class="progress-bar-wrap">
+        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+      </div>
+      <div class="module-pills">
+        <span class="pill" data-module-pill="rigging" data-label="Rigging">Rigging</span>
+        <span class="pill" data-module-pill="timing" data-label="Timing">Timing</span>
+        <span class="pill" data-module-pill="polish" data-label="Polish &amp; Quiz">Polish &amp; Quiz</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content" class="section">
+    <div class="container">
+      <span class="badge">Module 3 of 3</span>
+      <h1>Graph Editor, Animation Polish &amp; Export</h1>
+      <p>Clean stepped blocking into smooth Bezier arcs, eliminate foot drift, and package your cycle for web, AR, or game engines.</p>
+
+      <div class="card compare-wrap">
+        <h2>Before &amp; After Polish Comparison Slider</h2>
+        <p id="compare-readout" style="color: var(--accent); font-weight: 700;">50% Polish Applied — Graph Editor Cleanup (Arcs &amp; Foot Lock)</p>
+        <input id="compare-range" class="compare-range" type="range" min="0" max="100" value="50" aria-label="Animation polish comparison slider">
+        <div class="compare-meter">
+          <div id="raw-metric" class="callout warn">Foot Sliding Risk: 48%</div>
+          <div id="polish-metric" class="callout">Curve Smoothness: 61%</div>
+        </div>
+        <div class="slider-controls" style="justify-content: flex-start;">
+          <button class="frame-btn stage-btn" type="button" data-stage="blocking">1. Raw Blocking</button>
+          <button class="frame-btn stage-btn active" type="button" data-stage="spline">2. Spline Cleanup</button>
+          <button class="frame-btn stage-btn" type="button" data-stage="export">3. Export Ready</button>
+        </div>
+      </div>
+
+
+      <section class="reference-card" aria-labelledby="ref-graph-editor-cleanup">
+        <h3 id="ref-graph-editor-cleanup">Graph Editor Cleanup</h3>
+        <figure>
+          <img src="../assets/images/graph-editor-cleanup.jpg" alt="Blender Graph Editor showing clean Auto Clamped Bezier curves" loading="lazy">
+          <figcaption>Blender Graph Editor showing clean Auto Clamped Bezier curves.</figcaption>
+        </figure>
+      </section>
+
+      <section class="reference-card video-card" aria-labelledby="vid-graph-editor-demo">
+        <h3 id="vid-graph-editor-demo">Graph Editor Demo</h3>
+        <video controls muted loop playsinline preload="metadata" aria-describedby="vid-desc-graph-editor-demo">
+          <source src="../assets/videos/graph-editor-demo.mp4" type="video/mp4">
+          Your browser does not support HTML5 video. <a href="../assets/videos/graph-editor-demo.mp4">Download the MP4 file</a>.
+        </video>
+        <p id="vid-desc-graph-editor-demo" class="media-caption">A screen recording of cleaning up keyframe curves in the Blender Graph Editor.</p>
+      </section>
+
+      <section class="grid-2" style="margin-top: 2rem;">
+        <article class="card">
+          <h2>Export &amp; Runtime Checklist</h2>
+          <ul style="margin:0; padding-left:1.2rem; color:var(--muted);">
+            <li>Bake constraints and IK to keyframes (Bake Action) across the full frame range before exporting.</li>
+            <li>Verify loop continuity between Frame 1 and Frame 25.</li>
+            <li>Export <code>.glb</code> for Web/AR or <code>.fbx</code> for standard pipelines.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h2>Module 3 Summary</h2>
+          <p>Spline cleanup and deterministic baking turn raw pose drafts into reliable, engine-ready animations with minimal file overhead.</p>
+          <a href="#quiz-section" class="btn btn-primary">Jump to 10-Question Quiz ↓</a>
+        </article>
+      </section>
+
+      <section id="quiz-section" style="margin-top: 2.75rem;">
+        <h2>Interactive Mastery Quiz (10 Questions)</h2>
+        <p>Answer all 10 questions for instant per-question feedback, explanations, and a completion certificate at 70%+.</p>
+        <form id="quiz-form">
+          <div id="quiz-questions"></div>
+          <button type="submit" class="btn btn-primary">Submit Quiz &amp; Calculate Score</button>
+        </form>
+
+        <div id="quiz-summary" class="quiz-summary" role="status" aria-live="polite"></div>
+
+        <div id="certificate-box" class="certificate-box" aria-live="polite">
+          <span class="badge">Completion Certificate</span>
+          <h2>WalkCycleLab Mastery Record</h2>
+          <p>Completed the Blender Walk-Cycle &amp; Character Rigging Lab interactive modules and assessment.</p>
+          <p><strong>Score:</strong> <span id="cert-score">—</span> &nbsp;|&nbsp; <strong>Date:</strong> <span id="cert-date">—</span></p>
+          <button type="button" class="btn btn-secondary" onclick="window.print()">Print / Save Certificate PDF</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Module 3: Polish &amp; Quiz • WalkCycleLab</p>
+    </div>
+  </footer>
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">↑</button>
+  <script src="../js/main.js"></script>
+</body>
+</html>

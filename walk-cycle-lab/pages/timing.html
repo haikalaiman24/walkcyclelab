@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 2: Timing, Keyframes &amp; Poses | WalkCycleLab</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-module="timing">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="../index.html" class="brand">WalkCycle<span>Lab</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Toggle navigation menu">☰</button>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="rigging.html">1. Rigging</a></li>
+          <li><a href="timing.html" class="active">2. Timing &amp; Poses</a></li>
+          <li><a href="polish-export.html">3. Polish &amp; Quiz</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="progress-strip">
+    <div class="container progress-inner">
+      <span id="progress-label">Loading progress...</span>
+      <div class="progress-bar-wrap">
+        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+      </div>
+      <div class="module-pills">
+        <span class="pill" data-module-pill="rigging" data-label="Rigging">Rigging</span>
+        <span class="pill" data-module-pill="timing" data-label="Timing">Timing</span>
+        <span class="pill" data-module-pill="polish" data-label="Polish &amp; Quiz">Polish &amp; Quiz</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content" class="section">
+    <div class="container">
+      <span class="badge">Module 2 of 3</span>
+      <h1>Blocking, Keyframes &amp; Timing (24 fps)</h1>
+      <p>Scrub through the four core walk-cycle poses or toggle playback to inspect hip height, stride spacing, and loop continuity.</p>
+
+      <div class="slider-stage" style="margin-top: 1.5rem;">
+        <svg viewBox="0 0 420 310" width="100%" style="max-width:440px;" role="img" aria-label="Animated character stick-rig pose diagram">
+          <line x1="30" y1="284" x2="390" y2="284" stroke="#334155" stroke-width="3"/>
+          <rect x="115" y="16" width="190" height="44" rx="10" fill="#121f38" stroke="#22d3ee" stroke-width="1.5"/>
+          <text id="frame-svg-label" x="210" y="45" text-anchor="middle" fill="#22d3ee" font-size="20" font-weight="800">F1: CONTACT</text>
+          <g id="pose-torso">
+            <circle cx="150" cy="106" r="22" fill="#121f38" stroke="#22d3ee" stroke-width="3"/>
+            <line x1="150" y1="128" x2="150" y2="188" stroke="#e2e8f0" stroke-width="9" stroke-linecap="round"/>
+            <line x1="150" y1="142" x2="108" y2="196" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+            <line x1="150" y1="142" x2="196" y2="186" stroke="#22d3ee" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <path id="pose-trail-leg" d="M150,185 L96,264" stroke="#64748b" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <path id="pose-lead-leg" d="M150,185 L198,278" stroke="#22d3ee" stroke-width="9" stroke-linecap="round" fill="none"/>
+        </svg>
+
+        <h2 id="frame-title">Frame 1 — Contact Pose (Right Foot Lead)</h2>
+        <p id="frame-note">The lead heel strikes the floor while the trailing toe pushes off. Arms swing in opposition for balance.</p>
+        <p id="frame-hip" style="color: var(--accent); font-weight: 700;">Hip Height: Mid-Low | Weight Shift: Transitioning forward</p>
+
+        <div class="slider-controls" role="group" aria-label="Select keyframe pose">
+          <button class="frame-btn active" type="button" data-frame="1">Frame 1</button>
+          <button class="frame-btn" type="button" data-frame="7">Frame 7</button>
+          <button class="frame-btn" type="button" data-frame="13">Frame 13</button>
+          <button class="frame-btn" type="button" data-frame="19">Frame 19</button>
+          <button class="frame-btn" type="button" data-frame="25">Frame 25</button>
+          <button id="play-cycle-btn" class="btn btn-primary" type="button">▶ Play Pose Demo</button>
+        </div>
+      </div>
+
+
+      <section class="reference-card" aria-labelledby="ref-four-poses-sheet">
+        <h3 id="ref-four-poses-sheet">Walk Cycle Four Key Poses</h3>
+        <figure>
+          <img src="../assets/images/four-poses-sheet.jpg" alt="Four walk cycle poses: Contact, Down, Passing and Up" loading="lazy">
+          <figcaption>Four walk cycle poses: Contact, Down, Passing and Up.</figcaption>
+        </figure>
+      </section>
+
+      <section class="reference-card video-card" aria-labelledby="vid-walk-cycle-loop-preview">
+        <h3 id="vid-walk-cycle-loop-preview">Walk Cycle Loop Preview</h3>
+        <video controls muted loop playsinline preload="metadata" aria-describedby="vid-desc-walk-cycle-loop-preview">
+          <source src="../assets/videos/walk-cycle-loop-preview.mp4" type="video/mp4">
+          Your browser does not support HTML5 video. <a href="../assets/videos/walk-cycle-loop-preview.mp4">Download the MP4 file</a>.
+        </video>
+        <p id="vid-desc-walk-cycle-loop-preview" class="media-caption">A looping 24 fps preview of the finished walk cycle (Frame 1 to Frame 25).</p>
+      </section>
+
+      <section style="margin-top: 2.5rem;">
+        <h2>Embedded Reference Tutorial</h2>
+        <p><em>How to Animate ANYTHING in Blender!</em> by SharpWind covers keyframes, Graph Editor curves, handle types, and physics-driven posing.</p>
+
+        <div class="video-wrapper">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/JQT9sT1YuAI"
+            title="How to Animate ANYTHING in Blender! — SharpWind"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p style="margin-top: 0.7rem; font-size: 0.92rem;">
+          Direct backup link: <a href="http://www.youtube.com/watch?v=JQT9sT1YuAI" target="_blank" rel="noopener noreferrer" class="card-link">Watch on YouTube</a>
+        </p>
+
+        <div class="card" style="margin-top: 1rem;">
+          <h3>Module 2 Summary &amp; Key Timestamps</h3>
+          <ul style="margin:0.4rem 0 0; padding-left:1.25rem; color:var(--muted);">
+            <li><strong>01:22</strong> — Keyframing &amp; timeline color cues</li>
+            <li><strong>03:57</strong> — Graph Editor &amp; S-curve easing</li>
+            <li><strong>06:03</strong> — Handle modes (<code>V</code>)</li>
+            <li><strong>08:00</strong> — 12 Principles of Animation in 3D</li>
+            <li><strong>14:36</strong> — Bouncing Ball arcs &amp; squash/stretch</li>
+          </ul>
+          <div class="hero-actions">
+            <a href="rigging.html" class="btn btn-secondary">← Module 1: Rigging</a>
+            <a href="polish-export.html" class="btn btn-primary">Module 3: Polish &amp; Quiz →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Module 2: Timing &amp; Poses • WalkCycleLab</p>
+    </div>
+  </footer>
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">↑</button>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WalkCycleLab | Blender Walk-Cycle &amp; Character Rigging Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-module="home">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">WalkCycle<span>Lab</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Toggle navigation menu">☰</button>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+          <li><a href="pages/rigging.html">1. Rigging</a></li>
+          <li><a href="pages/timing.html">2. Timing &amp; Poses</a></li>
+          <li><a href="pages/polish-export.html">3. Polish &amp; Quiz</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="progress-strip" aria-label="Module completion progress">
+    <div class="container progress-inner">
+      <span id="progress-label">0 / 3 Modules Visited (0%)</span>
+      <div class="progress-bar-wrap">
+        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+      </div>
+      <div class="module-pills">
+        <span class="pill" data-module-pill="rigging" data-label="Rigging">Rigging</span>
+        <span class="pill" data-module-pill="timing" data-label="Timing">Timing</span>
+        <span class="pill" data-module-pill="polish" data-label="Polish &amp; Quiz">Polish &amp; Quiz</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">IM22503 / IM22103 • Interactive 3D Animation Platform</span>
+          <h1>Blender Walk-Cycle &amp; Character Rigging Lab</h1>
+          <p>
+            Master character armature setup, IK/FK limb control, the four core walk-cycle poses,
+            and <em>Graph Editor</em> spline polish through hands-on diagrams, verified reference media, and a 10-question assessment.
+          </p>
+          <div class="hero-actions">
+            <a href="pages/rigging.html" class="btn btn-primary">Start Module 1: Rigging</a>
+            <a href="pages/polish-export.html#quiz-section" class="btn btn-secondary">Take 10-Q Quiz</a>
+          </div>
+        </div>
+
+        <aside class="card">
+          <span class="badge">Learning Objectives</span>
+          <h2>What You Will Build</h2>
+          <ul style="margin:0.5rem 0 0; padding-left:1.2rem; color:var(--muted);">
+            <li>Rig-ready mesh transforms and clean bone hierarchy</li>
+            <li>24 fps Contact, Down, Passing, and Up key poses</li>
+            <li>Slide-free IK foot roll and clamped Bezier curves</li>
+            <li>Engine-ready <code>.glb</code> / <code>.fbx</code> export workflow</li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="container stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" data-count-to="3">3</div>
+          <div class="stat-label">Structured Modules</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" data-count-to="24" data-suffix=" fps">24 fps</div>
+          <div class="stat-label">Cycle Timing Standard</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" data-count-to="10">10</div>
+          <div class="stat-label">Graded Quiz Items</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" data-count-to="20" data-suffix="%">20%</div>
+          <div class="stat-label">Coursework Weightage</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Learning Roadmap</h2>
+        <p>Progress through all three modules in order or jump directly to a specific lab.</p>
+        <div class="grid-3">
+          <article class="card">
+            <h3>1. Mesh Prep &amp; Rigging</h3>
+            <p>Applied scales, origin grounding, IK/FK toggles, weight painting, and clickable rig anatomy hotspots.</p>
+            <a href="pages/rigging.html" class="card-link">Open Rigging Lab →</a>
+          </article>
+          <article class="card">
+            <h3>2. Blocking, Keyframes &amp; Timing</h3>
+            <p>Interactive 24 fps timeline pose visualizer, animated playback demo, and SharpWind's Blender reference video.</p>
+            <a href="pages/timing.html" class="card-link">Open Timing Lab →</a>
+          </article>
+          <article class="card">
+            <h3>3. Graph Editor, Polish &amp; Quiz</h3>
+            <p>Before-and-after polish comparison slider, export checklist, 10-question quiz, and completion certificate.</p>
+            <a href="pages/polish-export.html" class="card-link">Open Polish &amp; Quiz →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>WalkCycleLab • Blender Walk-Cycle &amp; Character Rigging Educational Microsite</p>
+    </div>
+  </footer>
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">↑</button>
+  <script src="js/main.js"></script>
+</body>
+</html>
